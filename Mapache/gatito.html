@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gatito Mimi - Tu compañero virtual</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(45deg, #8B4513, #D2691E);
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        h1 {
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #FFEBCD;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+        
+        .name-input {
+            margin: 15px 0;
+        }
+
+        .name-input input {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 20px;
+            margin-right: 10px;
+            text-align: center;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .name-input button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .name-input button:hover {
+            background: #219a52;
+        }
+        
+        /* El gato */
+        #cat {
+            width: 250px;
+            height: 250px;
+            margin: 30px auto;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .cat-body {
+            width: 120px;
+            height: 80px;
+            background: #696969;
+            border-radius: 50% 50% 40% 40%;
+            position: absolute;
+            top: 120px;
+            left: 65px;
+        }
+        
+        .cat-head {
+            width: 100px;
+            height: 80px;
+            background: #696969;
+            border-radius: 45% 45% 40% 40%;
+            position: absolute;
+            top: 60px;
+            left: 75px;
+        }
+        
+        /* Cara del gato */
+        .cat-face {
+            width: 80px;
+            height: 50px;
+            background: #808080;
+            border-radius: 40%;
+            position: absolute;
+            top: 70px;
+            left: 85px;
+            z-index: 2;
+        }
+        
+        .cat-eye {
+            width: 20px;
+            height: 25px;
+            background: #00FFFF;
+            border-radius: 50%;
+            position: absolute;
+            top: 75px;
+            z-index: 3;
+        }
+        
+        .eye-left { 
+            left: 90px; 
+            animation: blink 35s infinite;
+        }
+        
+        .eye-right { 
+            right: 90px; 
+            animation: blink 35s infinite 1.5s;
+        }
+        
+        .eye-pupil {
+            width: 8px;
+            height: 10px;
+            background: black;
+            border-radius: 50%;
+            position: absolute;
+            top: 7px;
+            left: 8px;
+        }
+        
+        .cat-nose {
+            width: 15px;
+            height: 8px;
+            background: pink;
+            border-radius: 50%;
+            position: absolute;
+            top: 95px;
+            left: 117px;
+            z-index: 3;
+        }
+        
+        /* Bigotes */
+        .whiskers {
+            position: absolute;
+            top: 100px;
+            left: 126px;
+            z-index: 2;
+        }
+        
+        .whisker {
+            width: 30px;
+            height: 2px;
+            background: white;
+            position: absolute;
+        }
+        
+        .whisker-left-1 { transform: rotate(-20deg); top: -5px; left: -5px; }
+        .whisker-left-2 { transform: rotate(-10deg); top: 0px; left: -5px; }
+        .whisker-left-3 { transform: rotate(0deg); top: 5px; left: -5px; }
+        .whisker-right-1 { transform: rotate(20deg); top: -5px; right: -5px; }
+        .whisker-right-2 { transform: rotate(10deg); top: 0px; right: -5px; }
+        .whisker-right-3 { transform: rotate(0deg); top: 5px; right: -5px; }
+        
+        .cat-ear {
+            width: 35px;
+            height: 35px;
+            background: #696969;
+            border-radius: 50%;
+            position: absolute;
+            top: 45px;
+            z-index: 1;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+        
+        .ear-left { 
+            left: 75px; 
+            transform: rotate(-15deg);
+        }
+        
+        .ear-right { 
+            right: 75px; 
+            transform: rotate(15deg);
+        }
+        
+        .ear-inner {
+            width: 15px;
+            height: 15px;
+            background: pink;
+            border-radius: 50%;
+            position: absolute;
+            top: 8px;
+            left: 10px;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+        
+        .cat-tail {
+            width: 60px;
+            height: 15px;
+            background: #696969;
+            border-radius: 10px;
+            position: absolute;
+            top: 130px;
+            right: 40px;
+            transform: rotate(-20deg);
+            animation: tailWag 3s infinite;
+        }
+        
+        /* Patas */
+        .cat-paw {
+            width: 25px;
+            height: 30px;
+            background: #696969;
+            border-radius: 40% 40% 30% 30%;
+            position: absolute;
+            bottom: 60px;
+        }
+        
+        .paw-front-left { left: 80px; }
+        .paw-front-right { left: 145px; }
+        .paw-back-left { left: 95px; bottom: 55px; }
+        .paw-back-right { left: 130px; bottom: 55px; }
+        
+        /* Estados del gato */
+        .happy {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .sleepy {
+            transform: scale(0.9) rotate(-5deg);
+            filter: brightness(0.8);
+        }
+        
+        .dancing {
+            animation: dance 0.5s infinite alternate;
+        }
+        
+        .eating {
+            animation: eat 0.3s infinite alternate;
+        }
+        
+        .purring {
+            animation: purr 0.1s infinite;
+        }
+        
+        @keyframes dance {
+            0% { transform: rotate(-10deg) scale(1.05); }
+            100% { transform: rotate(10deg) scale(1.05); }
+        }
+        
+        @keyframes eat {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-10px); }
+        }
+        
+        @keyframes blink {
+            0%, 90%, 100% { height: 25px; }
+            95% { height: 5px; }
+        }
+        
+        @keyframes tailWag {
+            0%, 100% { transform: rotate(-20deg); }
+            50% { transform: rotate(-10deg); }
+        }
+        
+        @keyframes purr {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(2px); }
+        }
+        
+        /* Animaciones de objetos */
+        .animation-object {
+            position: absolute;
+            z-index: 5;
+            pointer-events: none;
+        }
+        
+        .ball {
+            width: 25px;
+            height: 25px;
+            background: #e74c3c;
+            border-radius: 50%;
+            animation: bounce 2s ease-in-out;
+        }
+        
+        .yarn {
+            width: 20px;
+            height: 20px;
+            background: #9b59b6;
+            border-radius: 50%;
+            animation: roll 3s linear;
+        }
+        
+        .fish {
+            width: 30px;
+            height: 15px;
+            background: #FFD700;
+            border-radius: 50% 50% 0 50%;
+            animation: swim 2s ease-in-out;
+        }
+        
+        .food {
+            width: 20px;
+            height: 20px;
+            background: #27ae60;
+            border-radius: 50%;
+            animation: floatUp 2s ease-in-out;
+        }
+        
+        .heart {
+            width: 25px;
+            height: 25px;
+            background: #e74c3c;
+            transform: rotate(45deg);
+            animation: floatHearts 3s ease-in-out;
+        }
+        
+        .heart::before, .heart::after {
+            content: '';
+            width: 25px;
+            height: 25px;
+            background: #e74c3c;
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .heart::before { top: -12px; left: 0; }
+        .heart::after { top: 0; left: -12px; }
+        
+        .bed {
+            width: 100px;
+            height: 60px;
+            background: #8e44ad;
+            border-radius: 10px;
+            animation: bedAppear 2s ease-out;
+        }
+        
+        .pillow {
+            width: 40px;
+            height: 25px;
+            background: #3498db;
+            border-radius: 8px;
+            position: absolute;
+            top: 10px;
+            left: 30px;
+        }
+        
+        .music-note {
+            font-size: 30px;
+            animation: musicFloat 2s ease-in-out;
+        }
+        
+        @keyframes bounce {
+            0% { transform: translateY(0) scale(1); }
+            25% { transform: translateY(-100px) scale(1.1); }
+            50% { transform: translateY(-50px) scale(1); }
+            75% { transform: translateY(-100px) scale(1.1); }
+            100% { transform: translateY(0) scale(1); opacity: 0; }
+        }
+        
+        @keyframes roll {
+            0% { transform: translateX(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateX(200px) rotate(360deg); opacity: 0; }
+        }
+        
+        @keyframes swim {
+            0% { transform: translateX(0) scale(1); opacity: 1; }
+            100% { transform: translateX(-150px) scale(0.5); opacity: 0; }
+        }
+        
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-150px) scale(0.5); opacity: 0; }
+        }
+        
+        @keyframes floatHearts {
+            0% { transform: rotate(45deg) translateY(0) scale(1); opacity: 1; }
+            100% { transform: rotate(45deg) translateY(-200px) scale(0.3); opacity: 0; }
+        }
+        
+        @keyframes bedAppear {
+            0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+            50% { transform: scale(1.1) rotate(0deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        
+        @keyframes musicFloat {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        /* Botones de interacción */
+        .controls {
+            margin: 30px 0;
+        }
+        
+        .action-btn {
+            background: #FFD700;
+            color: #8B4513;
+            border: none;
+            padding: 12px 24px;
+            margin: 8px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .action-btn:hover {
+            background: #FFC400;
+            transform: scale(1.1);
+        }
+        
+        /* Mensajes */
+        .message {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px auto;
+            max-width: 400px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .stat {
+            background: rgba(139, 69, 19, 0.7);
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 2px solid #FFD700;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Gatito <span id="cat-name">Mimi</span> 🐱</h1>
+        <p class="subtitle">Tu compañero felino favorito</p>
+        
+        <div class="name-input">
+            <input type="text" id="name-input" placeholder="¿Cómo quieres llamarme?">
+            <button onclick="setCatName()">Guardar nombre</button>
+        </div>
+        
+        <div class="stats">
+            <div class="stat">Felicidad: <span id="happiness">100</span>%</div>
+            <div class="stat">Energía: <span id="energy">100</span>%</div>
+        </div>
+        
+        <div id="cat">
+            <!-- Cabeza -->
+            <div class="cat-head"></div>
+            
+            <!-- Orejas -->
+            <div class="cat-ear ear-left">
+                <div class="ear-inner"></div>
+            </div>
+            <div class="cat-ear ear-right">
+                <div class="ear-inner"></div>
+            </div>
+            
+            <!-- Cara y ojos -->
+            <div class="cat-face"></div>
+            <div class="cat-eye eye-left">
+                <div class="eye-pupil"></div>
+            </div>
+            <div class="cat-eye eye-right">
+                <div class="eye-pupil"></div>
+            </div>
+            
+            <!-- Bigotes -->
+            <div class="whiskers">
+                <div class="whisker whisker-left-1"></div>
+                <div class="whisker whisker-left-2"></div>
+                <div class="whisker whisker-left-3"></div>
+                <div class="whisker whisker-right-1"></div>
+                <div class="whisker whisker-right-2"></div>
+                <div class="whisker whisker-right-3"></div>
+            </div>
+            
+            <!-- Nariz -->
+            <div class="cat-nose"></div>
+            
+            <!-- Cuerpo -->
+            <div class="cat-body"></div>
+            
+            <!-- Cola -->
+            <div class="cat-tail"></div>
+            
+            <!-- Patas -->
+            <div class="cat-paw paw-front-left"></div>
+            <div class="cat-paw paw-front-right"></div>
+            <div class="cat-paw paw-back-left"></div>
+            <div class="cat-paw paw-back-right"></div>
+        </div>
+        
+        <div id="animations-container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;"></div>
+        
+        <div class="message" id="message">
+            ¡Miau! Soy tu gatito personal Josue me creo especialmente para tí. ¿Qué quieres hacer hoy Mimi?
+        </div>
+        
+        <div class="controls">
+            <button class="action-btn" onclick="playWithCat()">🎮 Jugar con láser</button>
+            <button class="action-btn" onclick="feedCat()">🐟 Alimentar</button>
+            <button class="action-btn" onclick="petCat()">💖 Acariciar</button>
+            <button class="action-btn" onclick="danceCat()">💃 Bailar</button>
+            <button class="action-btn" onclick="sleepCat()">😴 Dormir</button>
+        </div>
+    <script>
+        let happiness = 100;
+        let energy = 100;
+        let isSleeping = false;
+        let catName = "Mimi";
+        
+        const cat = document.getElementById('cat');
+        const message = document.getElementById('message');
+        const animationsContainer = document.getElementById('animations-container');
+        
+        function setCatName() {
+            const nameInput = document.getElementById('name-input');
+            const newName = nameInput.value.trim();
+            
+            if (newName) {
+                catName = newName;
+                document.getElementById('cat-name').textContent = catName;
+                localStorage.setItem('catName', catName);
+                nameInput.value = '';
+                document.querySelector('.name-input').style.display = 'none';
+                showMessage(`¡Miau! Encantado de conocerte. Ahora soy ${catName} 🥰`);
+            }
+        }
+        
+        function loadCatName() {
+            const savedName = localStorage.getItem('catName');
+            if (savedName) {
+                catName = savedName;
+                document.getElementById('cat-name').textContent = catName;
+                document.querySelector('.name-input').style.display = 'none';
+            }
+        }
+        
+        function updateStats() {
+            document.getElementById('happiness').textContent = happiness;
+            document.getElementById('energy').textContent = energy;
+        }
+        
+        function showMessage(text) {
+            const personalizedText = text.replace(/Mimi/g, catName);
+            message.textContent = personalizedText;
+        }
+        
+        function createAnimation(type, x, y) {
+            const anim = document.createElement('div');
+            anim.className = `animation-object ${type}`;
+            anim.style.left = x + 'px';
+            anim.style.top = y + 'px';
+            
+            animationsContainer.appendChild(anim);
+            
+            setTimeout(() => {
+                anim.remove();
+            }, 2000);
+        }
+        
+        function playWithCat() {
+            if (isSleeping) {
+                showMessage("💤 Zzz... El gatito está durmiendo");
+                return;
+            }
+            
+            if (energy < 20) {
+                showMessage("😴 Estoy muy cansado para jugar... si no me dejas dormir le dire a mi creador que te apriete fuerte los cachetitos");
+                return;
+            }
+            
+            // Crear puntos de láser que se mueven
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const rect = cat.getBoundingClientRect();
+                    const laser = document.createElement('div');
+                    laser.className = 'animation-object ball';
+                    laser.style.background = '#FF0000';
+                    laser.style.boxShadow = '0 0 10px #FF0000';
+                    laser.style.left = (rect.left + 50 + Math.random() * 100) + 'px';
+                    laser.style.top = (rect.top + 50 + Math.random() * 100) + 'px';
+                    animationsContainer.appendChild(laser);
+                    
+                    setTimeout(() => {
+                        laser.remove();
+                    }, 1000);
+                }, i * 400);
+            }
+            
+            cat.classList.remove('happy', 'dancing', 'eating');
+            cat.classList.add('happy');
+            happiness = Math.min(100, happiness + 20);
+            energy = Math.max(0, energy - 15);
+            
+            showMessage("🔴 ¡Miau! ¡Corre tras el láser!");
+            updateStats();
+            
+            setTimeout(() => {
+                cat.classList.remove('happy');
+            }, 2000);
+        }
+        
+        function feedCat() {
+            if (isSleeping) {
+                showMessage("💤 Zzz... No molestar MImi mientras duermo, o te muerdo");
+                return;
+            }
+            
+            // Crear pescados nadando
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    const rect = cat.getBoundingClientRect();
+                    createAnimation('fish', rect.left + 50 + Math.random() * 100, rect.top + 150);
+                }, i * 300);
+            }
+            
+            cat.classList.remove('happy', 'dancing');
+            cat.classList.add('eating');
+            happiness = Math.min(100, happiness + 15);
+            energy = Math.min(100, energy + 25);
+            
+            showMessage("🐟 ¡Ñam ñam! Me encanta el pescado");
+            updateStats();
+            
+            setTimeout(() => {
+                cat.classList.remove('eating');
+            }, 1500);
+        }
+        
+        function petCat() {
+            // Crear corazones y efecto de ronroneo
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => {
+                    const rect = cat.getBoundingClientRect();
+                    createAnimation('heart', rect.left + 80 + Math.random() * 40, rect.top + 50);
+                }, i * 300);
+            }
+            
+            cat.classList.remove('happy', 'dancing', 'eating');
+            cat.classList.add('purring');
+            happiness = Math.min(100, happiness + 10);
+            
+            showMessage("😻 Purrr... Me gustan tus caricias Mimi");
+            updateStats();
+            
+            setTimeout(() => {
+                cat.classList.remove('purring');
+            }, 1000);
+        }
+        
+        function danceCat() {
+            if (isSleeping) {
+                showMessage("💤 No puedo bailar dormido... no molestar");
+                return;
+            }
+            
+            if (energy < 30) {
+                showMessage("💃 Quiero bailar pero no tengo energía, le dire a Josue que no me dejas descansar");
+                return;
+            }
+            
+            // Crear ovillos de lana
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => {
+                    const rect = cat.getBoundingClientRect();
+                    createAnimation('yarn', rect.left + 50 + Math.random() * 100, rect.top + 100);
+                }, i * 500);
+            }
+            
+            cat.classList.remove('happy', 'eating');
+            cat.classList.add('dancing');
+            happiness = Math.min(100, happiness + 25);
+            energy = Math.max(0, energy - 20);
+            
+            showMessage("💃 ¡Miau! ¡A bailar como un gatito!");
+            updateStats();
+            
+            setTimeout(() => {
+                cat.classList.remove('dancing');
+            }, 3000);
+        }
+        
+        function sleepCat() {
+            isSleeping = !isSleeping;
+            
+            if (isSleeping) {
+                // Crear cama
+                const rect = cat.getBoundingClientRect();
+                const bed = document.createElement('div');
+                bed.className = 'animation-object bed';
+                bed.style.left = (rect.left - 20) + 'px';
+                bed.style.top = (rect.top + 180) + 'px';
+                
+                const pillow = document.createElement('div');
+                pillow.className = 'pillow';
+                bed.appendChild(pillow);
+                
+                animationsContainer.appendChild(bed);
+                
+                setTimeout(() => {
+                    bed.remove();
+                }, 4000);
+                
+                cat.classList.remove('happy', 'dancing', 'eating');
+                cat.classList.add('sleepy');
+                energy = Math.min(100, energy + 50);
+                showMessage("💤 Zzz... Buenas noches, Mimi");
+            } else {
+                cat.classList.remove('sleepy');
+                showMessage("☀ ¡Miau! Buenos días, estoy listo para jugar, mi creador me dijo que te recordara lo mucho que te quiere");
+            }
+            updateStats();
+        }
+        
+        // Interacciones con clic
+        cat.addEventListener('click', function() {
+            if (isSleeping) {
+                showMessage("😠 ¡Miau! Me despertaste... Eso no se haceee *enojado*");
+                isSleeping = false;
+                cat.classList.remove('sleepy');
+            } else {
+                // Efecto de ronroneo al hacer clic
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(() => {
+                        const rect = cat.getBoundingClientRect();
+                        const star = document.createElement('div');
+                        star.className = 'animation-object';
+                        star.style.width = '15px';
+                        star.style.height = '15px';
+                        star.style.background = '#FFD700';
+                        star.style.borderRadius = '50%';
+                        star.style.left = (rect.left + 80 + Math.random() * 40) + 'px';
+                        star.style.top = (rect.top + 40 + Math.random() * 40) + 'px';
+                        star.style.animation = 'floatUp 1.5s ease-in-out';
+                        animationsContainer.appendChild(star);
+                        
+                        setTimeout(() => {
+                            star.remove();
+                        }, 1500);
+                    }, i * 200);
+                }
+                
+                happiness = Math.min(100, happiness + 8);
+                showMessage("😻 Purrr... ¡tus caricias son geniales!");
+                cat.classList.add('purring');
+                setTimeout(() => {
+                    cat.classList.remove('purring');
+                }, 1000);
+            }
+            updateStats();
+        });
+        
+        // Efecto al pasar el mouse
+        cat.addEventListener('mouseenter', function() {
+            if (!isSleeping) {
+                cat.style.transform = 'scale(1.05)';
+            }
+        });
+        
+        cat.addEventListener('mouseleave', function() {
+            cat.style.transform = 'scale(1)';
+        });
+        
+        // Actualizar stats automáticamente
+        setInterval(() => {
+            if (!isSleeping) {
+                happiness = Math.max(0, happiness - 1);
+                energy = Math.max(0, energy - 0.5);
+                updateStats();
+                
+                if (happiness < 30) {
+                    showMessage("😔 Miau... Estoy aburrido. ¿Jugamos? andaleeeeee juguemos");
+                }
+            }
+        }, 10000);
+        
+        // Cargar nombre al iniciar
+        loadCatName();
+        updateStats();
+    </script>
+</body>
+</html>
